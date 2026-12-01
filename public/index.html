@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus — account</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar" hidden>
+    <div class="brand">Nimbus</div>
+    <nav>
+      <span id="navUser"></span>
+      <button id="btnLogout" class="btn ghost" type="button">Log out</button>
+    </nav>
+  </header>
+  <main>
+    <section id="viewAuth" class="view">
+      <div class="card">
+        <h1>Welcome</h1>
+        <p class="muted">Create an account or sign in to continue.</p>
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="login">Sign in</button>
+          <button class="tab" type="button" data-tab="register">Register</button>
+        </div>
+        <form id="formLogin" class="form" novalidate>
+          <label>Username or email<input name="login" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="error" data-error></p>
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+        <form id="formRegister" class="form" hidden novalidate>
+          <label>Username<input name="username" autocomplete="username" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" required></label>
+          <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required></label>
+          <p class="error" data-error></p>
+          <button class="btn primary" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+    <section id="viewProfile" class="view" hidden>
+      <div class="card">
+        <div class="profile-head">
+          <div class="avatar" id="avatarBox"></div>
+          <div>
+            <h1 id="profileName"></h1>
+            <p class="muted small" id="profileHandle"></p>
+            <p class="muted small" id="profileJoined"></p>
+          </div>
+        </div>
+        <p class="bio" id="profileBio"></p>
+      </div>
+      <div class="card">
+        <h2>Edit profile</h2>
+        <form id="formProfile" class="form" novalidate>
+          <label>Display name<input name="displayName" maxlength="40" autocomplete="name"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Bio<textarea name="bio" rows="3" maxlength="280"></textarea></label>
+          <label>Avatar<input type="file" id="avatarInput" accept="image/*"></label>
+          <p class="error" data-error></p>
+          <button class="btn primary" type="submit">Save changes</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Change password</h2>
+        <form id="formPassword" class="form" novalidate>
+          <label>Current password<input name="current" type="password" autocomplete="current-password"></label>
+          <label>New password<input name="next" type="password" autocomplete="new-password"></label>
+          <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password"></label>
+          <p class="error" data-error></p>
+          <button class="btn primary" type="submit">Update password</button>
+        </form>
+      </div>
+      <div class="card danger">
+        <h2>Delete account</h2>
+        <p class="muted">Removes the account, its sessions and its uploaded avatar permanently.</p>
+        <button class="btn danger" id="btnDelete" type="button">Delete account</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">This app needs JavaScript enabled.</p></noscript>
+<script src="/app.js"></script>
+</body>
+</html>
